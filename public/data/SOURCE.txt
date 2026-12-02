@@ -1,0 +1,7 @@
+countries.json is a subset of the REST Countries v3.1 dataset, normalized for this app.
+
+Source: https://gitlab.com/restcountries/restcountries/-/blob/ff97f12bb61f8cbc389228d53445f64102cc305f/src/main/resources/countriesV3.1.json
+Revision date: 2026-02-25
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+You can obtain a copy at https://mozilla.org/MPL/2.0/.

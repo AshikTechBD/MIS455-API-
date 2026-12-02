@@ -1,0 +1,13 @@
+{
+  "name": "atlas-and-air",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A country directory with live weather for capital cities.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "npm start",
+    "update:countries": "node scripts/update-countries.mjs"
+  }
+}

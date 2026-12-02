@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore country facts and check the latest weather in capitals around the world.">
+    <meta name="theme-color" content="#f6f8f7">
+    <title>Atlas &amp; Air — Country and Weather Explorer</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <link rel="preload" href="./assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/earth.webp" as="image">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#explore">Skip to countries</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Atlas and Air home">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#globe"/></svg></span>
+          <span>Atlas <span class="brand-amp">&amp;</span> Air</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-current" href="#explore">
+            <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#compass"/></svg> Explore
+          </a>
+          <a class="nav-sources" href="#sources">Data sources</a>
+        </nav>
+        <div class="header-units">
+          <svg class="icon unit-icon" aria-hidden="true"><use href="./assets/icons.svg#cloud-sun"/></svg>
+          <div class="unit-control" role="group" aria-label="Temperature units">
+            <button type="button" data-unit="c" aria-label="Celsius" aria-pressed="true">°C</button>
+            <button type="button" data-unit="f" aria-label="Fahrenheit" aria-pressed="false">°F</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="orbit-view" aria-hidden="true">
+          <svg class="planet-art" viewBox="0 0 668 410" focusable="false">
+            <defs>
+              <pattern id="star-grid" width="17" height="17" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r=".85" fill="#88cbbf" fill-opacity=".29"/>
+              </pattern>
+              <radialGradient id="star-fade">
+                <stop offset=".55" stop-color="white"/>
+                <stop offset="1" stop-color="black"/>
+              </radialGradient>
+              <mask id="star-mask"><rect width="668" height="410" fill="url(#star-fade)"/></mask>
+              <radialGradient id="earth-glow">
+                <stop offset=".5" stop-color="#46c3c1" stop-opacity=".36"/>
+                <stop offset=".69" stop-color="#35a8a7" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#299994" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="earth-shade" x1="0" y1="0" x2=".88" y2=".94" gradientUnits="objectBoundingBox">
+                <stop offset=".2" stop-color="#05a7a9" stop-opacity=".06"/>
+                <stop offset=".62" stop-color="#073c49" stop-opacity=".11"/>
+                <stop offset="1" stop-color="#040f1e" stop-opacity=".7"/>
+              </linearGradient>
+              <linearGradient id="orbit-stroke">
+                <stop stop-color="#83b9b7" stop-opacity=".2"/>
+                <stop offset=".45" stop-color="#97e9d4" stop-opacity=".56"/>
+                <stop offset="1" stop-color="#83b9b7" stop-opacity=".36"/>
+              </linearGradient>
+              <clipPath id="earth-window"><circle cx="369" cy="205" r="158"/></clipPath>
+            </defs>
+            <rect x="14" width="640" height="410" fill="url(#star-grid)" mask="url(#star-mask)"/>
+            <circle cx="369" cy="205" r="257" fill="url(#earth-glow)"/>
+            <g fill="none" stroke="#a0dbc9" stroke-opacity=".16">
+              <circle cx="369" cy="205" r="175"/>
+              <circle cx="369" cy="205" r="199" stroke-dasharray="2 6"/>
+              <path d="M369 2v26m0 353v26M158 205h26m370 0h27"/>
+              <path d="M76 102h10m-5-5v10m522 184h12m-6-6v12M519 56h10m-5-5v10m-325 271h9m-4.5-4.5v9"/>
+              <ellipse cx="369" cy="205" rx="260" ry="92" transform="rotate(-23 369 205)"/>
+              <path d="M549 117l35-34h63"/>
+            </g>
+            <image href="./assets/earth.webp" x="211" y="47" width="316" height="316" clip-path="url(#earth-window)"/>
+            <circle cx="369" cy="205" r="158" fill="url(#earth-shade)" stroke="#9ee6e0" stroke-opacity=".45"/>
+            <path d="M109 205a260 92 0 0 0 520 0" fill="none" stroke="url(#orbit-stroke)" transform="rotate(-23 369 205)"/>
+            <g fill="#a3f8d2">
+              <circle cx="566" cy="265" r="8" opacity=".17" transform="rotate(-23 369 205)"/>
+              <circle cx="566" cy="265" r="3.4" transform="rotate(-23 369 205)"/>
+              <circle cx="549" cy="117" r="2.5" opacity=".75"/>
+              <circle cx="189" cy="105" r="1.5" opacity=".65"/>
+              <circle cx="130" cy="224" r="1.7" opacity=".62"/>
+            </g>
+          </svg>
+          <span class="plate-label">01 <span></span> THE BLUE MARBLE</span>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-kicker"><span></span> Country &amp; weather explorer</p>
+          <h1 id="hero-title">The world,<br><span>at a glance.</span></h1>
+          <p class="hero-description">Discover country facts, from flags to capitals, and check the latest weather around the world.</p>
+
+          <form class="search-box" id="country-search" role="search">
+            <svg class="icon search-icon" aria-hidden="true"><use href="./assets/icons.svg#search"/></svg>
+            <label class="sr-only" for="search-input">Search for a country</label>
+            <input id="search-input" name="q" type="search" placeholder="Search for a country…" autocomplete="off" spellcheck="false" maxlength="100" aria-keyshortcuts="Control+/ Meta+/">
+            <kbd class="search-shortcut" id="search-shortcut" title="Press Ctrl+/ to search">Ctrl /</kbd>
+            <button class="icon-button search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#close"/></svg>
+            </button>
+            <button class="search-submit" type="submit">
+              Search <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="explorer" id="explore" aria-labelledby="explore-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="explore-title" tabindex="-1">Explore countries</h2>
+            <p>Pick a region or search for a place to get started.</p>
+          </div>
+          <p class="result-count" id="result-count" role="status">Loading country data…</p>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="region-filters" id="region-filters" role="group" aria-label="Filter by region">
+            <button class="region-chip" type="button" data-region="all" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#globe"/></svg> All regions
+            </button>
+            <button class="region-chip" type="button" data-region="Africa" aria-pressed="false">Africa</button>
+            <button class="region-chip" type="button" data-region="Americas" aria-pressed="false">Americas</button>
+            <button class="region-chip" type="button" data-region="Asia" aria-pressed="false">Asia</button>
+            <button class="region-chip" type="button" data-region="Europe" aria-pressed="false">Europe</button>
+            <button class="region-chip" type="button" data-region="Oceania" aria-pressed="false">Oceania</button>
+            <button class="region-chip" type="button" data-region="Antarctic" aria-pressed="false">Antarctica</button>
+          </div>
+
+          <div class="sort-control">
+            <svg class="icon sort-icon" aria-hidden="true"><use href="./assets/icons.svg#sort"/></svg>
+            <label class="sr-only" for="country-sort">Sort countries</label>
+            <select id="country-sort">
+              <option value="featured">Featured</option>
+              <option value="name-asc">Name: A–Z</option>
+              <option value="name-desc">Name: Z–A</option>
+              <option value="population">Most populous</option>
+            </select>
+            <svg class="icon sort-chevron" aria-hidden="true"><use href="./assets/icons.svg#chevron-down"/></svg>
+          </div>
+        </div>
+
+        <div class="country-grid" id="country-grid" aria-busy="true">
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+        </div>
+        <div class="results-message" id="results-message" hidden></div>
+        <div class="more-results" id="more-results" hidden>
+          <button class="secondary-button" id="load-more" type="button" aria-controls="country-grid">
+            Show more countries <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-down"/></svg>
+          </button>
+        </div>
+        <noscript><p class="noscript-message">Enable JavaScript to search countries and check the weather.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="sources" aria-labelledby="sources-title">
+      <div class="shell">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="Atlas and Air home">
+              <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#globe"/></svg></span>
+              <span>Atlas <span class="brand-amp">&amp;</span> Air</span>
+            </a>
+            <p>A little more about the world we share.</p>
+          </div>
+          <div class="footer-sources">
+            <h2 id="sources-title">Data sources</h2>
+            <div class="source-links">
+              <a href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">REST Countries <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"/></svg></a>
+              <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"/></svg></a>
+            </div>
+            <p id="country-source">Country facts and capital-city forecasts.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Earth imagery: <a href="https://images.nasa.gov/details/as17-148-22727" target="_blank" rel="noopener noreferrer">NASA / Apollo 17</a></p>
+          <a class="back-to-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="weather-dialog" id="weather-dialog" aria-labelledby="weather-title">
+      <div class="weather-panel">
+        <header class="weather-header">
+          <div class="weather-place">
+            <div class="weather-kicker"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#cloud-sun"/></svg> Capital weather</div>
+            <h2 id="weather-title"></h2>
+            <p id="weather-location"></p>
+          </div>
+          <form method="dialog">
+            <button class="icon-button weather-close" type="submit" aria-label="Close weather details" autofocus>
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#close"/></svg>
+            </button>
+          </form>
+        </header>
+        <p class="sr-only" id="weather-status" role="status"></p>
+        <div id="weather-content" aria-busy="false"></div>
+        <footer class="weather-footer">
+          Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"/></svg></a>
+        </footer>
+      </div>
+    </dialog>
+  </body>
+</html>

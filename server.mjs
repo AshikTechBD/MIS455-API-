@@ -1,8 +1,15 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve } from 'node:path';
+import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { fromLive } from './lib/countries.mjs';
+
+try {
+  loadEnvFile(fileURLToPath(new URL('./.env', import.meta.url)));
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
 
 const publicRoot = fileURLToPath(new URL('./public/', import.meta.url));
 const port = Number(process.env.PORT || 3000);
@@ -86,7 +93,7 @@ const server = createServer(async (request, response) => {
     return;
   }
 
-  if (path === '/') path = '/index.html';
+  if (path.endsWith('/')) path += 'index.html';
   const file = resolve(publicRoot, `.${path}`);
   const subpath = relative(publicRoot, file);
   const type = mime[extname(file)];

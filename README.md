@@ -1,5 +1,7 @@
 # Atlas & Air
 
+**Live website:** [ashiktechbd.github.io/MIS455-API-/](https://ashiktechbd.github.io/MIS455-API-/)
+
 A responsive country explorer. Search by country name, ISO code, or capital, then filter by region or sort the results. Each card shows the country's flag, capital, population, and area. **Weather details** opens the capital's current conditions and three-day outlook, with a Celsius/Fahrenheit toggle.
 
 ## Run locally
@@ -11,6 +13,10 @@ npm start
 ```
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). No package installation or build step is needed. You can also serve the `public/` folder with any static web server.
+
+If you use VS Code Live Server, start it from the project folder and open `index.html`. Double-clicking the project's `index.html` opens the hosted website.
+
+GitHub Actions publishes the `public/` folder directly to the GitHub Pages address when `main` is updated.
 
 ## Data sources
 
